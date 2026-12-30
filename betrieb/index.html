@@ -58,7 +58,7 @@ dialog h2{font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.025em;
 
 <dialog id="wege" aria-labelledby="wt"><button class="zu" type="button" aria-label="Schließen">×</button>
 <h2 id="wt">Wo könnten Agenten bei Ihnen anfangen?</h2><p>Das klären wir in einem ersten Gespräch. Wie möchten Sie starten?</p>
-<a class="weg" id="wtermin"><b>Termin vereinbaren</b><span>Einen freien Zeitpunkt wählen</span></a>
+<a class="weg" id="wtermin"><b>Termin vereinbaren</b><span>Wunschtermine per E-Mail nennen</span></a>
 <a class="weg" id="wmail"><b>E-Mail schreiben</b><span>Kurz schildern, was heute am meisten Zeit kostet</span></a></dialog>
 </main>
 <script src="agenten.js"></script>
@@ -97,10 +97,11 @@ addEventListener('scroll',ruf,{passive:true});addEventListener('resize',ruf);add
 male();
 
 // Kontakt: hier Adresse und Buchungslink eintragen. Ohne Buchungslink wird der Termin per E-Mail angefragt
-const KONTAKT={mail:'',termin:''};
+// PLATZHALTER: Adresse empfaengt nichts, vor dem echten Start ersetzen
+const KONTAKT={mail:'kontakt@freiraum-jena.vercel.app',termin:''};
 {const D=$('#wege'),mail=(b,t)=>`mailto:${KONTAKT.mail}?subject=${encodeURIComponent(b)}&body=${encodeURIComponent(t)}`,setz=(id,u)=>{const a=$(id);if(u)a.href=u;else $('span',a).textContent='Wird gerade eingerichtet';};
  setz('#wmail',KONTAKT.mail&&mail('Use Cases für unseren Betrieb','Guten Tag,\n\nunser Betrieb (Branche, Größe):\n\nDas kostet uns heute am meisten Zeit:\n\nSo erreichen Sie mich:\n'));
  setz('#wtermin',KONTAKT.termin||(KONTAKT.mail&&mail('Terminanfrage: Use Cases identifizieren','Guten Tag,\n\nich möchte gern einen Termin vereinbaren. Bei mir passt es an diesen Tagen:\n\n1.\n2.\n\nSo erreichen Sie mich:\n')));
- if(KONTAKT.termin)$('#wtermin').target='_blank';
+ if(KONTAKT.termin){$('#wtermin').target='_blank';$('#wtermin').rel='noopener';$('#wtermin span').textContent='Einen freien Zeitpunkt wählen';}
  $('#auf').onclick=()=>D.showModal();$('.zu').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};}
 </script></body></html>
