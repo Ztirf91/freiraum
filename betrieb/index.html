@@ -26,11 +26,6 @@ button,input{font:inherit;color:inherit}
 .t p{margin-top:18px;max-width:28em;text-wrap:pretty}
 .stand{display:flex;gap:18px;font-size:16px;margin-bottom:16px;color:#7f969c}.stand .da{color:#dfe8ea}.stand .hier{color:#ffcf7a;font-weight:600}
 .cta{display:inline-block;margin-top:22px;padding:14px 22px;font-weight:650;background:#ffc45e;color:#04171d}
-.cta{border:0;cursor:pointer;font-size:inherit}.cta:hover{background:#ffd27f}
-dialog{margin:auto;width:min(92vw,560px);padding:34px;border:0;background:#f4f1ea;color:#0b2027}dialog::backdrop{background:rgb(3 18 24/.78)}
-dialog h2{font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.025em;padding-right:44px}dialog p{margin:12px 0 22px}
-.weg{display:block;padding:18px 0;border-top:1px solid #b9c2c2;color:inherit;text-decoration:none}.weg b{display:block;font-weight:650;font-size:20px}.weg span{font-size:17px;color:#40565d}a.weg:hover b{text-decoration:underline;text-underline-offset:4px}
-.zu{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer}
 .bsp{position:absolute;z-index:4;left:5vw;bottom:2.8vh;font-size:14px;line-height:1.3;opacity:.75}
 #film{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #betrieb{height:1180vh}
@@ -53,13 +48,9 @@ dialog h2{font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.025em;
  <div class="t"><div class="stand" aria-hidden="true"><span class=da>Büro</span><span class=da>Werkstatt</span><span class=hier>Lager</span><span>Service</span></div><h2>Im Lager fehlt nichts, wenn es gebraucht wird.</h2><p>Ein Agent gleicht Bestand und Aufträge ab und bereitet Bestellungen vor. Freigegeben wird von Hand.</p></div>
  <div class="t"><div class="stand" aria-hidden="true"><span class=da>Büro</span><span class=da>Werkstatt</span><span class=da>Lager</span><span class=hier>Service</span></div><h2>Der Kunde wartet nicht mehr.</h2><p>Den Bericht spricht der Monteur später im Wagen ein, der Agent schreibt ihn. So bleibt Zeit für das Gespräch.</p></div>
  <div class="t"><h2>Mit der gewonnenen Zeit wächst der Betrieb.</h2><p>In jedem Raum messe ich vorher und nachher, was es bringt. Trägt es, kommt der nächste dazu.</p></div>
- <div class="t"><h2>Hier oben entsteht, wofür vorher keine Zeit war.</h2><p>Zeit fürs Wesentliche. In welchem Raum fangen wir bei Ihnen an?</p><button class="cta" type="button" id="auf">Jetzt Use Cases identifizieren</button></div>
+ <div class="t"><h2>Hier oben entsteht, wofür vorher keine Zeit war.</h2><p>Zeit fürs Wesentliche. In welchem Raum fangen wir bei Ihnen an?</p><span class="cta">Jetzt Use Cases identifizieren</span></div>
 </div></section>
 
-<dialog id="wege" aria-labelledby="wt"><button class="zu" type="button" aria-label="Schließen">×</button>
-<h2 id="wt">Wo könnten Agenten bei Ihnen anfangen?</h2><p>Das klären wir in einem ersten Gespräch. Wie möchten Sie starten?</p>
-<a class="weg" id="wtermin"><b>Termin vereinbaren</b><span>Wunschtermine per E-Mail nennen</span></a>
-<a class="weg" id="wmail"><b>E-Mail schreiben</b><span>Kurz schildern, was heute am meisten Zeit kostet</span></a></dialog>
 </main>
 <script src="agenten.js"></script>
 <script>
@@ -95,13 +86,4 @@ function male(){
 let an=0;const ruf=()=>{if(!an)an=requestAnimationFrame(()=>{an=0;male();});};
 addEventListener('scroll',ruf,{passive:true});addEventListener('resize',ruf);addEventListener('filmda',()=>{stand='';ruf();});
 male();
-
-// Kontakt: hier Adresse und Buchungslink eintragen. Ohne Buchungslink wird der Termin per E-Mail angefragt
-// PLATZHALTER: Adresse empfaengt nichts, vor dem echten Start ersetzen
-const KONTAKT={mail:'kontakt@freiraum-jena.vercel.app',termin:''};
-{const D=$('#wege'),mail=(b,t)=>`mailto:${KONTAKT.mail}?subject=${encodeURIComponent(b)}&body=${encodeURIComponent(t)}`,setz=(id,u)=>{const a=$(id);if(u)a.href=u;else $('span',a).textContent='Wird gerade eingerichtet';};
- setz('#wmail',KONTAKT.mail&&mail('Use Cases für unseren Betrieb','Guten Tag,\n\nunser Betrieb (Branche, Größe):\n\nDas kostet uns heute am meisten Zeit:\n\nSo erreichen Sie mich:\n'));
- setz('#wtermin',KONTAKT.termin||(KONTAKT.mail&&mail('Terminanfrage: Use Cases identifizieren','Guten Tag,\n\nich möchte gern einen Termin vereinbaren. Bei mir passt es an diesen Tagen:\n\n1.\n2.\n\nSo erreichen Sie mich:\n')));
- if(KONTAKT.termin){$('#wtermin').target='_blank';$('#wtermin').rel='noopener';$('#wtermin span').textContent='Einen freien Zeitpunkt wählen';}
- $('#auf').onclick=()=>D.showModal();$('.zu').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};}
 </script></body></html>
