@@ -26,9 +26,14 @@ button,input{font:inherit;color:inherit}
 .t p{margin-top:18px;max-width:28em;text-wrap:pretty}
 .stand{display:flex;gap:18px;font-size:16px;margin-bottom:16px;color:#7f969c}.stand .da{color:#dfe8ea}.stand .hier{color:#ffcf7a;font-weight:600}
 .cta{display:inline-block;margin-top:22px;padding:14px 22px;font-weight:650;background:#ffc45e;color:#04171d}
+.cta{border:0;cursor:pointer;font-size:inherit}.cta:hover{background:#ffd27f}
+dialog{margin:auto;width:min(92vw,560px);padding:34px;border:0;background:#f4f1ea;color:#0b2027}dialog::backdrop{background:rgb(3 18 24/.78)}
+dialog h2{font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.025em;padding-right:44px}dialog p{margin:12px 0 22px}
+.weg{display:block;padding:18px 0;border-top:1px solid #b9c2c2;color:inherit;text-decoration:none}.weg b{display:block;font-weight:650;font-size:20px}.weg span{font-size:17px;color:#40565d}a.weg:hover b{text-decoration:underline;text-underline-offset:4px}
+.zu{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer}
 .bsp{position:absolute;z-index:4;left:5vw;bottom:2.8vh;font-size:14px;line-height:1.3;opacity:.75}
-#film{opacity:0}
-#betrieb{height:1160vh}
+#film{opacity:0;right:auto;bottom:auto}
+#betrieb{height:1180vh}
 @media(max-width:820px){
  body{font-size:17px}
  .schleier{background:linear-gradient(0deg,rgb(var(--bg)) 42%,rgb(var(--bg)/.75) 51%,rgb(var(--bg)/0) 60%),linear-gradient(180deg,rgb(var(--bg)/.85),rgb(var(--bg)/0) 14%)}
@@ -38,48 +43,63 @@ button,input{font:inherit;color:inherit}
 </style></head><body><main>
 
 <section class="r an" id="betrieb" aria-label="Der Betrieb"><div class="b">
- <div class="welt"><div class="maske"><img src="bilder/b0.webp" alt="Modell eines Betriebs im Querschnitt, in jedem Raum stapelt sich Papier"><img src="bilder/b1.webp" alt="Derselbe Betrieb ohne Papierstapel, die Menschen arbeiten am Produkt und beim Kunden"><img src="bilder/b2.webp" alt="Derselbe Betrieb mit einem neuen Stockwerk, zweitem Transporter und Dachgarten"><canvas id="film" width="2048" height="1152" role="img" aria-label="Kleine Lichter wandern von Raum zu Raum, ordnen Mails, Listen, Zeichnungen, Termine und Fotos und bringen den Menschen je ein fertiges Ergebnis. Die Räume werden frei."></canvas></div>
+ <div class="welt"><div class="maske"><img src="bilder/b0.webp" alt="Modell eines Betriebs im Querschnitt, in jedem Raum stapelt sich Papier"><img src="bilder/b1.webp" alt="Derselbe Betrieb ohne Papierstapel, die Menschen arbeiten am Produkt und beim Kunden"><img src="bilder/b2.webp" alt="Derselbe Betrieb mit einem neuen Stockwerk, zweitem Transporter und Dachgarten"><canvas id="film" role="img" aria-label="Kleine Lichter wandern von Raum zu Raum, ordnen Mails, Listen, Zeichnungen, Termine und Fotos und bringen den Menschen je ein fertiges Ergebnis. Die Räume werden frei."></canvas></div>
  <svg viewBox="0 0 1024 576" aria-hidden="true"><path id="draht" d="M64 266H890" fill="none" stroke="#e9bb62" stroke-width="2.2" stroke-linecap="round" opacity="0"/></svg></div>
  <div class="schleier"></div><div class="kopf"><div class="marke">Freiraum<small>Zeit fürs Wesentliche</small></div></div><div class="bsp">Beispielbetrieb, Bilder mit KI erstellt</div>
  <div class="t"><h1>Ihr Betrieb kann mehr, als der Tag hergibt.</h1><p>KI-Agenten lesen, vergleichen, haken nach und bereiten vor. Entschieden wird weiter von Menschen. Gehen wir einmal durch.</p></div>
- <div class="t" aria-hidden="true"></div>
  <div class="t"><div class="stand" aria-hidden="true"><span class=hier>Büro</span><span>Werkstatt</span><span>Lager</span><span>Service</span></div><h2>Im Büro ist wieder Platz zum Denken.</h2><p>Hier fangen wir an: Ein Agent liest Anfragen und entwirft Antworten. Ihre Leute prüfen und entscheiden.</p></div>
  <div class="t"><div class="stand" aria-hidden="true"><span class=da>Büro</span><span class=hier>Werkstatt</span><span>Lager</span><span>Service</span></div><h2>In der Werkstatt geht es ums Werkstück.</h2><p>Auftragspapiere, Prüfberichte und Nachweise entstehen nebenbei. Der Meister ist wieder an der Maschine.</p></div>
  <div class="t"><div class="stand" aria-hidden="true"><span class=da>Büro</span><span class=da>Werkstatt</span><span class=hier>Lager</span><span>Service</span></div><h2>Im Lager fehlt nichts, wenn es gebraucht wird.</h2><p>Ein Agent gleicht Bestand und Aufträge ab und bereitet Bestellungen vor. Freigegeben wird von Hand.</p></div>
  <div class="t"><div class="stand" aria-hidden="true"><span class=da>Büro</span><span class=da>Werkstatt</span><span class=da>Lager</span><span class=hier>Service</span></div><h2>Der Kunde wartet nicht mehr.</h2><p>Den Bericht spricht der Monteur später im Wagen ein, der Agent schreibt ihn. So bleibt Zeit für das Gespräch.</p></div>
  <div class="t"><h2>Mit der gewonnenen Zeit wächst der Betrieb.</h2><p>In jedem Raum messe ich vorher und nachher, was es bringt. Trägt es, kommt der nächste dazu.</p></div>
- <div class="t"><h2>Hier oben entsteht, wofür vorher keine Zeit war.</h2><p>Zeit fürs Wesentliche. In welchem Raum fangen wir bei Ihnen an?</p><span class="cta">Jetzt Use Cases identifizieren</span></div>
+ <div class="t"><h2>Hier oben entsteht, wofür vorher keine Zeit war.</h2><p>Zeit fürs Wesentliche. In welchem Raum fangen wir bei Ihnen an?</p><button class="cta" type="button" id="auf">Jetzt Use Cases identifizieren</button></div>
 </div></section>
 
+<dialog id="wege" aria-labelledby="wt"><button class="zu" type="button" aria-label="Schließen">×</button>
+<h2 id="wt">Wo könnten Agenten bei Ihnen anfangen?</h2><p>Das klären wir in einem ersten Gespräch. Wie möchten Sie starten?</p>
+<a class="weg" id="wtermin"><b>Termin vereinbaren</b><span>Einen freien Zeitpunkt wählen</span></a>
+<a class="weg" id="wmail"><b>E-Mail schreiben</b><span>Kurz schildern, was heute am meisten Zeit kostet</span></a></dialog>
 </main>
 <script src="agenten.js"></script>
 <script>
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,cl=x=>Math.max(0,Math.min(1,x)),we=x=>{x=cl(x);return x*x*(3-2*x);},mi=(a,b,t)=>a+(b-a)*t,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
-function kamera(el,a,c,k,b){const w=b.clientWidth,h=b.clientHeight,m=w<=820,st=c=>c[4]?(m?[Math.min(h*.62/330,w/275),w/2,h*.46]:[Math.min(w*.96/1000,h*.84/330),w/2,h*.5]):m?[Math.min(w*.97/c[2],h*.46/c[3]),w/2,h*.32]:[Math.min(w*.6/c[2],h*.86/c[3]),w*.68,h*.5];
- const A=st(a),B=st(c),s=Math.exp(mi(Math.log(A[0]),Math.log(B[0]),k));el.style.transform=`translate(${A[1]-mi(a[0],c[0],k)*s}px,${A[2]-mi(a[1],c[1],k)*s}px) scale(${s})`;}
+function kamera(el,a,c,k,b){const w=b.clientWidth,h=b.clientHeight,m=w<=820,st=c=>m?[Math.min(w*.97/c[2],h*.46/c[3]),w/2,h*.32]:[Math.min(w*.6/c[2],h*.86/c[3]),w*.68,h*.5];
+ const A=st(a),B=st(c),s=Math.exp(mi(Math.log(A[0]),Math.log(B[0]),k));el.style.transform=`translate(${A[1]-mi(a[0],c[0],k)*s}px,${A[2]-mi(a[1],c[1],k)*s}px) scale(${s})`;
+ const x=A[1]/s-mi(a[0],c[0],k),y=A[2]/s-mi(a[1],c[1],k);return{x:-x,y:-y,w:w/s,h:h/s};}
 
-// Einstieg, Film (Agenten bei der Arbeit), dann Raum fuer Raum, zuletzt das neue Stockwerk
-const BC=[[545,330,880,300],[512,322,1000,330,1],[142,325,225,265],[398,325,305,265],[668,325,255,265],[902,335,235,240],[520,265,1000,430],[334,150,480,250]],[b0,b1,b2]=$$('#betrieb img'),FILM=2.2,DAUER=16.6;
-const KX=[[0,155],[4.6,155],[6.1,380],[7.6,430],[8.8,672],[10.2,720],[11.6,893],[16.6,893]];
-function filmkamera(t,b){if(b.clientWidth>820)return BC[1];let x=KX[0][1];for(let i=1;i<KX.length;i++)if(t>KX[i-1][0])x=mi(KX[i-1][1],KX[i][1],we((t-KX[i-1][0])/(KX[i][0]-KX[i-1][0])));return[x,322,1000,330,1];}
-let ft=0,gemalt=-1;
-function betrieb(i,f,b,z){const F=filmkamera(ft*DAUER,b),k=[...BC];k[1]=F;kamera($('#betrieb .welt'),k[i],k[i+1],we((f-.12)/.36),b);
- const an=film.da&&!ruhig,o=!an?0:i===0?we((f-.35)/.5):i===1?1-we(f/.3):0,fc=$('#film');fc.style.opacity=o;fc.style.visibility=o?'visible':'hidden';
- if(o&&gemalt!==ft){film.zeig(.5+ft*DAUER);gemalt=ft;}
- b1.style.opacity=an?(i>0&&(i>1||f>0||ft>.985)?1:0):i===0?0:i===1&&f===0?we(z*1.4-.2):1;
- b2.style.opacity=i<5?0:i===5?we((f-.45)/.4):1;
- $('#draht').style.opacity=i===0?0:i===1?we(f/.3)*.9:.9;}
+// In jedem Raum arbeiten die Agenten, waehrend der Text dazu steht. Zuletzt das neue Stockwerk
+const BC=[[545,330,880,300],[142,325,225,265],[398,325,305,265],[668,325,255,265],[902,335,235,240],[520,265,1000,430],[334,150,480,250]],[b0,b1,b2]=$$('#betrieb img');
+const uhr=[0,0,0,0],fc=$('#film');let stand='';
+function betrieb(i,f,b,ziel){
+ // die Agenten laufen dem Scrollen weich nach
+ let offen=false;ziel.forEach((z,k)=>{const d=z-uhr[k];uhr[k]=Math.abs(d)<.001||ruhig||Math.abs(k+1-i-f)>1.2?z:(offen=true,uhr[k]+d*.13);});
+ const v=kamera($('#betrieb .welt'),BC[i],BC[i+1],we((f-.04)/.82),b),an=film.da&&!ruhig,o=!an?0:i===0?we((f-.1)/.5):i<4?1:i===4?1-we(f/.25):0;
+ fc.style.opacity=o;fc.style.visibility=o?'visible':'hidden';
+ if(o){const p=Math.min(devicePixelRatio||1,2,2300/b.clientWidth),w=Math.round(b.clientWidth*p),h=Math.round(b.clientHeight*p);if(fc.width!==w||fc.height!==h){fc.width=w;fc.height=h;stand=''}
+  const S=[...uhr,v.x,v.y,v.w].map(x=>x.toFixed(4)).join();if(S!==stand){Object.assign(fc.style,{left:v.x+'px',top:v.y+'px',width:v.w+'px',height:v.h+'px'});film.zeig(uhr,v);stand=S;}}
+ if(an){b1.style.clipPath='none';b1.style.opacity=i>3?1:0;}else{const X=[34,248,548,790,1024];let x=34;uhr.forEach((z,k)=>{if(z>0)x=mi(X[k],X[k+1],we(z*2-.5))});b1.style.opacity=1;b1.style.clipPath=`inset(0 ${100-x/10.24}% 0 0)`;}
+ b2.style.opacity=i<4?0:i===4?we((f-.45)/.4):1;
+ $('#draht').style.opacity=i<4?0:i===4?we(f/.25)*.9:.9;return offen;}
 
 const M={betrieb};
+// Weg: 6 Fahrten zu je .9, dazwischen in den vier Raeumen je 1.35 Halt, in dem die Agenten arbeiten
+const FAHRT=.9,HALT=1.35,WEG=6*FAHRT+4*HALT;
 function male(){
- const r=$('.r.an'),b=$('.b',r),ts=$$('.t',r),n=ts.length,u=cl(scrollY/(r.offsetHeight-b.offsetHeight))*(n-1+FILM),z=cl((u-1)/FILM),p=u<1?u:u<1+FILM?1:u-FILM,i=Math.min(n-2,Math.floor(p)),f=p-i,pos=i+we((f-.2)/.36);
- // der Film laeuft dem Scrollen weich nach
- const d=z-ft;ft=Math.abs(d)<.0008||ruhig||p>1.3||p<.3?z:ft+d*.13;
+ const r=$('.r.an'),b=$('.b',r),ts=$$('.t',r);let u=cl(scrollY/(r.offsetHeight-b.offsetHeight))*WEG,p=6;const ziel=[0,1,2,3].map(k=>{const s=(k+1)*FAHRT+k*HALT;return cl((u-s+.3*FAHRT)/(HALT+.3*FAHRT-.12));});
+ for(let k=0,v=u;k<6;k++){if(v<FAHRT){p=k+v/FAHRT;break}v-=FAHRT;if(k<4){if(v<HALT){p=k+1;break}v-=HALT}}
+ const i=Math.min(5,Math.floor(p)),f=p-i,pos=i+we((f-.22)/.5);
  ts.forEach((t,k)=>{const o=cl(1-Math.abs(pos-k)*2.4);t.style.opacity=o;t.style.visibility=o>.01?'visible':'hidden';if(!ruhig)t.style.transform=`translateY(${(k-pos)*42}px)`;});
- $('.schleier',r).style.opacity=cl(Math.abs(pos-1)*1.8);
- M[r.id](i,f,b,z);if(ft!==z)ruf();
+ if(M[r.id](i,f,b,ziel))ruf();
 }
 let an=0;const ruf=()=>{if(!an)an=requestAnimationFrame(()=>{an=0;male();});};
-addEventListener('scroll',ruf,{passive:true});addEventListener('resize',ruf);addEventListener('filmda',()=>{gemalt=-1;ruf();});
+addEventListener('scroll',ruf,{passive:true});addEventListener('resize',ruf);addEventListener('filmda',()=>{stand='';ruf();});
 male();
+
+// Kontakt: hier Adresse und Buchungslink eintragen. Ohne Buchungslink wird der Termin per E-Mail angefragt
+const KONTAKT={mail:'',termin:''};
+{const D=$('#wege'),mail=(b,t)=>`mailto:${KONTAKT.mail}?subject=${encodeURIComponent(b)}&body=${encodeURIComponent(t)}`,setz=(id,u)=>{const a=$(id);if(u)a.href=u;else $('span',a).textContent='Wird gerade eingerichtet';};
+ setz('#wmail',KONTAKT.mail&&mail('Use Cases für unseren Betrieb','Guten Tag,\n\nunser Betrieb (Branche, Größe):\n\nDas kostet uns heute am meisten Zeit:\n\nSo erreichen Sie mich:\n'));
+ setz('#wtermin',KONTAKT.termin||(KONTAKT.mail&&mail('Terminanfrage: Use Cases identifizieren','Guten Tag,\n\nich möchte gern einen Termin vereinbaren. Bei mir passt es an diesen Tagen:\n\n1.\n2.\n\nSo erreichen Sie mich:\n')));
+ if(KONTAKT.termin)$('#wtermin').target='_blank';
+ $('#auf').onclick=()=>D.showModal();$('.zu').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};}
 </script></body></html>
