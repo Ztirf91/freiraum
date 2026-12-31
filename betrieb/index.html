@@ -83,7 +83,7 @@ function male(){
  for(let k=0,v=u;k<5;k++){const w=k<4?FAHRT:ZURUECK;if(v<w){p=k+v/w;break}v-=w;if(k<4){if(v<HALT){p=k+1;break}v-=HALT}}
  const i=Math.min(4,Math.floor(p)),f=p-i,pos=i+we((f-.22)/.5);
  const offen=M[r.id](i,f,b,ziel);
- ts.forEach((t,k)=>{const o=cl(1-Math.abs(pos-k)*2.4)*(k===5&&film.da&&!ruhig?we((uhr[4]-.76)/.2):1);t.style.opacity=o;t.style.visibility=o>.01?'visible':'hidden';if(!ruhig)t.style.transform=`translateY(${(k-pos)*42}px)`;});
+ ts.forEach((t,k)=>{const o=cl(1-Math.abs(pos-k)*2.4);t.style.opacity=o;t.style.visibility=o>.01?'visible':'hidden';if(!ruhig)t.style.transform=`translateY(${(k-pos)*42}px)`;});
  if(offen)ruf();
 }
 let an=0;const ruf=()=>{if(!an)an=requestAnimationFrame(()=>{an=0;male();});};
