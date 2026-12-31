@@ -75,7 +75,7 @@ function draw(T,v){
  }
  g.globalCompositeOperation='destination-in';g.drawImage(RAND,0,0,W,H);g.globalCompositeOperation='source-over';
 }
-const BR0=innerWidth>820?3072:2048,small=i=>{const k=mk(BR0,BR0*9/16);k.getContext('2d').drawImage(i,0,0,BR0,BR0*9/16);return k};
+const BR0=innerWidth>820?3456:2048,small=i=>{const k=mk(BR0,BR0*9/16);k.getContext('2d').drawImage(i,0,0,BR0,BR0*9/16);return k};
 const o={da:false,zeig:(T,v)=>{if(A&&B)draw(T,v)}},bilder=document.querySelectorAll('#betrieb img');
 Promise.all([bilder[0].decode(),bilder[1].decode()]).then(()=>{A=small(bilder[0]);B=small(bilder[1]);o.da=true;dispatchEvent(new Event('filmda'))}).catch(()=>{});
 return o})();
