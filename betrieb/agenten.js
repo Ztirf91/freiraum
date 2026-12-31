@@ -18,7 +18,7 @@ const D={trip:1.3,lift:1.5,sort:1.15,join:.75,give:.95},SUM=D.trip+D.lift+D.sort
 for(const j of J){const n=j.r===3?8:15;j.p=[];for(let i=0;i<n;i++){const s=j.s[i%j.s.length];j.p.push({x:s[0]+(rnd()-.5)*22,y:s[1]-rnd()*16,d:rnd()*.75,a:rnd()*6.28,R:26+rnd()*30,v:1.6+rnd()*1.3,q:rnd()*6.28,i,k:[0,1,2,3,4,5][(i*5+j.r+(i>5)+(i>11))%6]})}j.n=n}
 const DIM=mk(W,H);{const q=DIM.getContext('2d');q.filter='blur(3px)';q.fillStyle='rgba(3,16,24,.44)';q.beginPath();[[50,347],[380,263],[424,300],[600,263],[612,300],[832,262],[834,334],[1192,262],[1194,336],[1510,356],[1508,374],[1494,378],[1492,664],[50,662]].forEach((a,i)=>i?q.lineTo(...a):q.moveTo(...a));q.fill()}
 const MEN=[[200,578],[285,572],[543,580],[502,575],[655,568],[972,585],[1325,565],[1372,592],[1424,590]];
-let A,B,mask=mk(W/2,H/2),m=mask.getContext('2d'),lay=mk(2,2),l=lay.getContext('2d');
+let A,B,C,mask=mk(W/2,H/2),m=mask.getContext('2d'),lay=mk(2,2),l=lay.getContext('2d');
 const RAND=mk(512,288);{const q=RAND.getContext('2d');let z=q.createLinearGradient(0,0,512,0);[[0,0],[.035,1],[.965,1],[1,0]].forEach(([p,a])=>z.addColorStop(p,`rgba(0,0,0,${a})`));q.fillStyle=z;q.fillRect(0,0,512,288);q.globalCompositeOperation='destination-in';z=q.createLinearGradient(0,0,0,288);[[0,0],[.09,1],[.88,1],[1,0]].forEach(([p,a])=>z.addColorStop(p,`rgba(0,0,0,${a})`));q.fillStyle=z;q.fillRect(0,0,512,288)}
 const ZEIT=[7,7.5,7.5,7];
 function spot(x,y,r,a){if(a<=0)return;const q=m.createRadialGradient(x/2,y/2,0,x/2,y/2,r/2);q.addColorStop(0,`rgba(0,0,0,${a})`);q.addColorStop(.55,`rgba(0,0,0,${a*.9})`);q.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=q;m.fillRect((x-r)/2,(y-r)/2,r,r)}
@@ -38,9 +38,29 @@ const KARTE={};function karte(k){if(KARTE[k])return KARTE[k];const S=mk(224,224)
 function sheet(x,y,rot,flip,s,a,k){if(a<=0)return;g.save();g.translate(x,y);g.rotate(rot);g.scale(s*Math.max(.22,Math.abs(flip)),s);g.globalAlpha=a;g.drawImage(karte(k),-112/6,-112/6,224/6,224/6);g.restore()}
 // weg des lichts: hoch zur leitung, entlang, hinunter
 function trip(j,u){const[x0]=j.from,[hx,hy]=j.hub,L=Math.abs(hx-x0),d=hy-PY,s=e(u)*(L+d);return s<L?[x0+Math.sign(hx-x0)*s,PY]:[hx,PY+s-L]}
+// das neue stockwerk: umriss aus licht, dann waechst es von unten nach oben, baeume treiben aus, lampen gehen an
+const BAUM=[[78,160,112],[846,930,136],[922,1048,116],[1026,1112,150]],FEN=[158,245,334,415,497,585,673,760,846];let baeume=null;
+function teil(x,y,w,h){const k=C.width/W;g.drawImage(C,x*k,y*k,w*k,h*k,x,y,w,h)}
+function dach(){g.beginPath();g.moveTo(-10,-10);g.lineTo(W+10,-10);[[W+10,356],[1194,337],[1192,263],[836,337],[835,262],[618,327],[616,308],[600,264],[426,317],[424,309],[380,264],[50,348],[-10,348]].forEach(p=>g.lineTo(...p));g.closePath();g.clip()}
+function wachsen(t){
+ const st=(a,b)=>e((t-a)/(b-a)),sockel=st(.2,.36),box=st(.34,.68),ende=st(.82,1);
+ if(!baeume)baeume=BAUM.map(([a,b,y])=>{const s=2,w=b-a,h=272-y,k=mk(w*s,h*s),q=k.getContext('2d'),z=C.width/W;q.drawImage(C,a*z,y*z,w*z,h*z,0,0,w*s,h*s);q.globalCompositeOperation='destination-in';q.filter='blur(7px)';q.beginPath();q.ellipse(w*s/2,h*s*.56,w*s*.43,h*s*.5,0,0,7);q.rect(w*s*.3,h*s*.6,w*s*.4,h*s*.5);q.fill();return k});
+ g.save();dach();
+ if(sockel>0){const y=336-66*sockel;g.save();g.beginPath();g.rect(62,y,1099,340-y);g.clip();teil(62,270,1099,70);g.restore();const r=st(.34,.46);if(r>0){g.globalAlpha=r;teil(84,236,74,34);teil(846,236,315,34);g.globalAlpha=1}}
+ if(box>0){const y=271-174*box;g.save();g.beginPath();g.rect(157,y,689,271-y);g.clip();teil(157,96,689,175);
+  for(let i=0;i<8;i++){const an=st(.68+i*.018,.76+i*.018);g.fillStyle=`rgba(3,15,21,${.74*(1-an)})`;g.fillRect(FEN[i],i?114:114,FEN[i+1]-FEN[i],160)}g.restore();
+  if(box<1){g.globalCompositeOperation='lighter';const q=g.createLinearGradient(0,y-10,0,y+16);q.addColorStop(0,'rgba(255,190,90,0)');q.addColorStop(.4,'rgba(255,214,140,.75)');q.addColorStop(1,'rgba(255,180,80,0)');g.fillStyle=q;g.fillRect(157,y-10,689,26);g.globalCompositeOperation='source-over'}}
+ BAUM.forEach(([a,b,y],i)=>{const s=st(.5+i*.05,.76+i*.05);if(s<=0)return;const w=b-a,h=272-y,k=s*(1+.05*Math.sin(Math.PI*s));g.globalAlpha=Math.min(1,s*2.2);g.drawImage(baeume[i],(a+b)/2-w*k/2,272-h*k,w*k,h*k);g.globalAlpha=1});
+ g.restore();
+ // umriss
+ const weg=1-st(.74,.92);if(weg>0){const L=(p,q)=>{if(q<=0)return;const x=p[0],y=p[1],X=mi(x,p[2],q),Y=mi(y,p[3],q);g.moveTo(x,y);g.lineTo(X,Y);if(q<1)sp.push([X,Y])},sp=[];g.beginPath();
+  const a=st(.02,.12),b=st(.1,.24),c1=st(.2,.32),d=st(.3,.42);L([372,PY,372,270],a);L([826,PY,826,270],a);L([372,270,62,270],b);L([372,270,599,270],b);L([826,270,599,270],b);L([826,270,1161,270],b);L([158,270,158,98],c1);L([845,270,845,98],c1);L([158,98,501,98],d);L([845,98,501,98],d);
+  g.globalCompositeOperation='lighter';g.strokeStyle=`rgba(255,180,80,${.2*weg})`;g.lineWidth=7;g.stroke();g.strokeStyle=`rgba(255,214,140,${.95*weg})`;g.lineWidth=1.7;g.stroke();sp.forEach(p=>glow(p[0],p[1],20,.9*weg));g.globalCompositeOperation='source-over'}
+ if(ende>0){g.globalAlpha=ende;g.drawImage(C,0,0,W,H);g.globalAlpha=1}
+}
 function draw(T,v){
  if(lay.width!==c.width||lay.height!==c.height){lay.width=c.width;lay.height=c.height}
- const q0=c.width/v.w,M=[q0/1.5,0,0,q0/1.5,-v.x*q0,-v.y*q0],uhr=T.map((x,i)=>x<=0?-1:x*ZEIT[i]);
+ const q0=c.width/v.w,M=[q0/1.5,0,0,q0/1.5,-v.x*q0,-v.y*q0],uhr=T.slice(0,4).map((x,i)=>x<=0?-1:x*ZEIT[i]);
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(...M);
  const back=0;
  g.drawImage(A,0,0,W,H);g.drawImage(DIM,0,0);
@@ -52,6 +72,7 @@ function draw(T,v){
   if(i&&a){const z=m.createLinearGradient((r[0]-24)/2,0,(r[0]+24)/2,0);z.addColorStop(0,'rgba(0,0,0,0)');z.addColorStop(.5,`rgba(0,0,0,${a})`);z.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=z;m.fillRect((r[0]-24)/2,0,24,H/2)}});
  l.setTransform(1,0,0,1,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,lay.width,lay.height);l.setTransform(...M);l.drawImage(mask,0,0,W,H);l.globalCompositeOperation='source-in';l.drawImage(B,0,0,W,H);
  g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);g.drawImage(lay,0,0);g.setTransform(...M);
+ if(T[4]>0)wachsen(T[4]);
  // agenten und blaetter
  const vis=1-back;
  for(const j of J){if(uhr[j.r]<0)continue;const u=uhr[j.r]-j.t;if(u<0)continue;const[hx,hy]=j.hub,a1=D.trip,a2=a1+D.lift,a3=a2+D.sort,a4=a3+D.join,a5=a4+D.give;
@@ -76,6 +97,6 @@ function draw(T,v){
  g.globalCompositeOperation='destination-in';g.drawImage(RAND,0,0,W,H);g.globalCompositeOperation='source-over';
 }
 const BR0=innerWidth>820?3456:2048,small=i=>{const k=mk(BR0,BR0*9/16);k.getContext('2d').drawImage(i,0,0,BR0,BR0*9/16);return k};
-const o={da:false,zeig:(T,v)=>{if(A&&B)draw(T,v)}},bilder=document.querySelectorAll('#betrieb img');
-Promise.all([bilder[0].decode(),bilder[1].decode()]).then(()=>{A=small(bilder[0]);B=small(bilder[1]);o.da=true;dispatchEvent(new Event('filmda'))}).catch(()=>{});
+const o={da:false,zeig:(T,v)=>{if(A&&B&&C)draw(T,v)}},bilder=document.querySelectorAll('#betrieb img');
+Promise.all([...bilder].map(b=>b.decode())).then(()=>{A=small(bilder[0]);B=small(bilder[1]);C=small(bilder[2]);o.da=true;dispatchEvent(new Event('filmda'))}).catch(()=>{});
 return o})();
