@@ -98,5 +98,5 @@ function draw(T,v){
 }
 const BR0=innerWidth>820?3456:2048,small=i=>{const k=mk(BR0,BR0*9/16);k.getContext('2d').drawImage(i,0,0,BR0,BR0*9/16);return k};
 const o={da:false,zeig:(T,v)=>{if(A&&B&&C)draw(T,v)}},bilder=document.querySelectorAll('#betrieb img');
-Promise.all([...bilder].map(b=>b.decode())).then(()=>{A=small(bilder[0]);B=small(bilder[1]);C=small(bilder[2]);o.da=true;dispatchEvent(new Event('filmda'))}).catch(()=>{});
+Promise.all([...bilder].map(b=>b.decode())).then(()=>{A=small(bilder[0]);B=small(bilder[1]);C=small(bilder[2]);o.zeig([1,1,1,1,.5],{x:0,y:0,w:1024,h:576});o.da=true;dispatchEvent(new Event('filmda'))}).catch(()=>{});
 return o})();
